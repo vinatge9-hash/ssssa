@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ember & Oak Coffee House | About</title>
+  <meta name="description" content="Learn the story behind Ember & Oak Coffee House, our values, and the people who craft your coffee experience." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary: #3C2A21;
+      --secondary: #85583A;
+      --accent: #E0A36D;
+      --glass-bg: rgba(60, 42, 33, 0.7);
+      --glass-border: rgba(133, 88, 58, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-black text-white">
+  <nav class="glass-nav fixed top-0 left-0 right-0 z-50" style="backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-bottom: 1px solid var(--glass-border);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="text-2xl font-bold" style="background: linear-gradient(135deg, var(--accent), #fff); -webkit-background-clip: text; color: transparent;">Ember & Oak</a>
+        <div class="hidden md:flex space-x-8">
+          <a href="index.html#menu" class="hover:text-gray-300">Menu</a>
+          <a href="contact.html" class="hover:text-gray-300">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="min-h-screen flex items-center justify-center relative" style="background-image: url('https://images.unsplash.com/photo-1526312426976-593c60b31e2f?q=80&w=1920&auto=format&fit=crop'); background-size: cover; background-position: center;" data-parallax>
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative z-10 text-center px-4 max-w-3xl" aria-label="Our Story">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4" data-animate="words">Our Story</h1>
+      <p class="text-gray-300 mb-6">Born from late-night roasts and early-morning rituals, Ember & Oak is a neighborhood coffee house where craft meets community. We hand-roast, brew with care, and design spaces that welcome every visitor.</p>
+    </div>
+  </section>
+
+  <!-- Values & Team -->
+  <section class="py-20" aria-label="Values and team">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-6">Values</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="glass-card p-6">Sustainable sourcing. Local collaborations. Transparent craft.</div>
+        <div class="glass-card p-6">Warm hospitality. Community events. Accessible design.</div>
+        <div class="glass-card p-6">Sustainable, seasonal menus. Seasonal beans. Recyclable packaging.</div>
+      </div>
+      <h2 class="text-3xl font-bold mb-6">Meet the Team</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card p-6">
+          <div class="text-xl font-semibold mb-2">Lena Park</div>
+          <div class="text-gray-300">Head Barista & Roaster</div>
+        </div>
+        <div class="glass-card p-6">
+          <div class="text-xl font-semibold mb-2">Marco Diaz</div>
+          <div class="text-gray-300">Operations & Service</div>
+        </div>
+        <div class="glass-card p-6">
+          <div class="text-xl font-semibold mb-2">Nia Chen</div>
+          <div class="text-gray-300">Café Designer & Events</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-6 text-center text-gray-400 text-sm">© 2025 Ember & Oak Coffee House. All rights reserved.</footer>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Reuse core features from index.html for consistency across pages
+    // Core features are included in the index; ensure on each page for parity
+    // Basic initialization (copy from index.html as needed)
+    function initGlassmorphism(){ const style = document.createElement('style'); style.id='glassmorphism-styles'; style.textContent = `.glass{ background: var(--glass-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border:1px solid var(--glass-border); } .glass-card{ background: var(--glass-bg); border:1px solid var(--glass-border); border-radius:12px; padding:16px; } .glass-nav{ background: rgba(0,0,0,.25); border-bottom:1px solid var(--glass-border);} .glass-button{ background: var(--glass-bg); border:1px solid var(--glass-border); }`; document.head.appendChild(style);
+    }
+    function initParticles(){ const canvas = document.createElement('canvas'); canvas.id='particles-canvas'; canvas.style.cssText='position: fixed; top:0; left:0; width:100%; height:100%; z-index:-1; pointer-events:none;'; document.body.prepend(canvas); const ctx=canvas.getContext('2d'); const resize= ()=>{ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }; window.addEventListener('resize', resize); resize(); const particles=[]; class P{ constructor(){ this.x=Math.random()*canvas.width; this.y=Math.random()*canvas.height; this.s=Math.random()*2+1; this.vx=Math.random()*0.6-0.3; this.vy=Math.random()*0.6-0.3; this.a=Math.random()*0.5+0.2; } update(){ this.x+=this.vx; this.y+=this.vy; if(this.x>canvas.width) this.x=0; if(this.x<0) this.x=canvas.width; if(this.y>canvas.height) this.y=0; if(this.y<0) this.y=canvas.height; } draw(){ ctx.fillStyle=`rgba(255,255,255,${this.a})`; ctx.beginPath(); ctx.arc(this.x,this.y,this.s,0,Math.PI*2); ctx.fill(); } };
+    for(let i=0;i<80;i++) particles.push(new P());
+    function connect(){ for(let i=0;i<particles.length;i++){ for(let j=i+1;j<particles.length;j++){ const dx=particles[i].x-particles[j].x; const dy=particles[i].y-particles[j].y; const d=Math.sqrt(dx*dx+dy*dy); if(d<120){ ctx.strokeStyle=`rgba(255,255,255,${0.1*(1-d/120)})`; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke(); } } } }
+    function loop(){ ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p=>{ p.update(); p.draw(); }); connect(); requestAnimationFrame(loop); }
+    loop(); }
+    function initCustomCursor(){ const d=document.createElement('style'); d.textContent = `* { cursor: none !important; } .cursor-dot{ width:8px; height:8px; position: fixed; left:0; top:0; border-radius:50%; background: var(--accent); z-index:9999; pointer-events:none; } .cursor-outline{ width:40px; height:40px; border:2px solid var(--accent); border-radius:50%; position: fixed; left:0; top:0; z-index:9998; pointer-events:none; } .cursor-outline.expand{ transform: scale(1.6); background: rgba(255,255,255,.08);} `; document.head.appendChild(d); const dot=document.createElement('div'); dot.className='cursor-dot'; document.body.appendChild(dot); const outline=document.createElement('div'); outline.className='cursor-outline'; document.body.appendChild(outline); let mx=0,my=0,ox=0,oy=0; document.addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; dot.style.left=(mx-4)+'px'; dot.style.top=(my-4)+'px'; }); function animate(){ ox += (mx-ox)*0.15; oy += (my-oy)*0.15; outline.style.left=(ox-20)+'px'; outline.style.top=(oy-20)+'px'; requestAnimationFrame(animate); } animate(); document.querySelectorAll('a, button, .clickable').forEach(el=>{ el.addEventListener('mouseenter', ()=> outline.classList.add('expand')); el.addEventListener('mouseleave', ()=> outline.classList.remove('expand')); }); }
+    function initMagneticElements(){ const style=document.createElement('style'); style.textContent='.magnetic{ transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }'; document.head.appendChild(style); document.querySelectorAll('.magnetic, button, .card').forEach(el=>{ el.classList.add('magnetic'); el.addEventListener('mousemove', (e)=>{ const r=el.getBoundingClientRect(); const x=e.clientX - r.left - r.width/2; const y=e.clientY - r.top - r.height/2; const mX=x*0.3; const mY=y*0.3; el.style.transform=`translate(${mX}px, ${mY}px)`; }); el.addEventListener('mouseleave', ()=>{ el.style.transform='translate(0,0)'; }); }); }
+    function initRippleEffect(){ const style=document.createElement('style'); style.textContent = `.ripple-container{ position:relative; overflow:hidden; } .ripple{ position:absolute; border-radius:50%; background: rgba(255,255,255,.6); transform: scale(0); animation: ripple-animation .6s ease-out; } @keyframes ripple-animation{ to{ transform: scale(4); opacity:0; } } `; document.head.appendChild(style); document.querySelectorAll('button, .btn, .ripple-container').forEach(button=>{ if(!button.classList.contains('ripple-container')) button.classList.add('ripple-container'); button.addEventListener('click', function(e){ const r=this.getBoundingClientRect(); const size = Math.max(r.width, r.height); const x = e.clientX - r.left - size/2; const y = e.clientY - r.top - size/2; const ripple=document.createElement('span'); ripple.className='ripple'; ripple.style.width=size+'px'; ripple.style.height=size+'px'; ripple.style.left=x+'px'; ripple.style.top=y+'px'; this.appendChild(ripple); setTimeout(()=> ripple.remove(),600); }); }); }
+    function initCardTilt(){ const style=document.createElement('style'); style.textContent=`.tilt-card{ transition: transform 0.1s ease; transform-style:preserve-3d;} .tilt-card:hover{ transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.05); }`; document.head.appendChild(style); document.querySelectorAll('.card, .glass-card, [data-tilt]').forEach(card=>{ card.classList.add('tilt-card'); card.addEventListener('mousemove', e=>{ const r=card.getBoundingClientRect(); const x = e.clientX - r.left; const y = e.clientY - r.top; const cx = r.width/2, cy = r.height/2; const rx=(y-cy)/10; const ry=(cx-x)/10; card.style.setProperty('--rx', rx+'deg'); card.style.setProperty('--ry', ry+'deg'); }); card.addEventListener('mouseleave', ()=>{ card.style.setProperty('--rx','0deg'); card.style.setProperty('--ry','0deg'); }); }); }
+    function animateWords(){ document.querySelectorAll('[data-animate="words"]').forEach((el, idx)=>{ const text=el.textContent.trim(); const words=text.split(' '); el.textContent=''; el.style.opacity='1'; words.forEach((w,i)=>{ const span=document.createElement('span'); span.textContent=w; span.className='inline-block opacity-0'; span.style.transition='opacity .6s cubic-bezier(0.34,1.56,0.64,1)'; span.style.transitionDelay = `${idx*0.3 + i*0.1}s`; el.appendChild(span); if(i<words.length-1) el.appendChild(document.createTextNode(' ')); setTimeout(()=>{ span.style.opacity='1'; }, 50); }); }); }
+    function animateTypewriter(){ document.querySelectorAll('[data-animate="typewriter"]').forEach(el=>{ const text=el.textContent.trim(); const speed = parseInt(el.dataset.speed) || 80; el.textContent=''; el.style.opacity='1'; let i=0; const cursor=document.createElement('span'); cursor.textContent='|'; cursor.className='animate-pulse'; el.appendChild(cursor); const t=setInterval(()=>{ if(i<text.length){ cursor.before(document.createTextNode(text.charAt(i))); i++; } else { clearInterval(t); cursor.remove(); } }, speed); }); }
+    function animateGradient(){ document.querySelectorAll('[data-animate="gradient"]').forEach(el=>{ el.style.background = 'linear-gradient(90deg, var(--accent), var(--secondary), var(--accent))'; el.style.backgroundSize='200% auto'; el.style.webkitBackgroundClip='text'; el.style.backgroundClip='text'; el.style.color='transparent'; el.style.animation='gradientShift 3s ease infinite'; if(!document.getElementById('gradient-animation')){ const s=document.createElement('style'); s.id='gradient-animation'; s.textContent=`@keyframes gradientShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }`; document.head.appendChild(s);} }); }
+    function animateSplitHover(){ document.querySelectorAll('[data-animate="split-hover"]').forEach(el=>{ const text=el.textContent.trim(); el.textContent=''; el.style.opacity='1'; [...text].forEach(ch=>{ const span=document.createElement('span'); span.textContent = ch===' ' ? ' ' : ch; span.className='inline-block transition-all duration-300'; span.addEventListener('mouseenter', ()=>{ span.style.transform='translateY(-10px) scale(1.3)'; span.style.color='var(--accent)'; span.style.textShadow='0 0 20px currentColor'; }); span.addEventListener('mouseleave', ()=>{ span.style.transform='translateY(0) scale(1)'; span.style.color=''; span.style.textShadow=''; }); el.appendChild(span); }); }); }
+    function initScrollAnimations(){ const observerOptions={threshold:.1, rootMargin:'0px 0px -100px 0px'}; const obs=new IntersectionObserver((entries)=>{ entries.forEach(entry=>{ if(entry.isIntersecting){ const el=entry.target; const animation=el.dataset.scrollAnimate||'fadeUp'; el.classList.add('animate-'+animation); el.style.opacity='1'; const siblings=Array.from(el.parentElement.children); const index=siblings.indexOf(el); el.style.transitionDelay = `${index*0.1}s`; obs.unobserve(el); } }); }, observerOptions); document.querySelectorAll('[data-scroll-animate]').forEach(el=>{ el.style.opacity='0'; obs.observe(el); }); const style=document.createElement('style'); style.textContent = `.animate-fadeUp{ animation: fadeUp .8s ease-out forwards; } @keyframes fadeUp { from{ opacity:0; transform: translateY(40px); } to { opacity:1; transform: translateY(0); } }`; document.head.appendChild(style); }
+    function initDarkMode(){ const toggle = document.createElement('button'); toggle.id='dark-mode-toggle'; toggle.textContent='🌙'; toggle.style.position='fixed'; toggle.style.bottom='20px'; toggle.style.right='20px'; toggle.style.width='48px'; toggle.style.height='48px'; toggle.style.borderRadius='50%'; toggle.style.zIndex='9999'; toggle.style.backdropFilter='blur(6px)'; toggle.className='glass-button'; document.body.appendChild(toggle); const dm=document.createElement('style'); dm.textContent='* { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; } body.dark-mode { background:#0a0a0a; color:#fff; } body.light-mode { background:#fff; color:#000; }'; document.head.appendChild(dm); const saved = localStorage.getItem('darkMode'); if(saved==='dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)){ document.body.classList.add('dark-mode'); toggle.innerHTML='☀️'; } else { document.body.classList.add('light-mode'); } toggle.addEventListener('click', ()=>{ document.body.classList.toggle('dark-mode'); document.body.classList.toggle('light-mode'); const isDark = document.body.classList.contains('dark-mode'); toggle.innerHTML = isDark ? '☀️' : '🌙'; localStorage.setItem('darkMode', isDark ? 'dark' : 'light'); }); }
+    function initLoadingScreen(){ const loader=document.createElement('div'); loader.id='loading-screen'; loader.style.position='fixed'; loader.style.inset='0'; loader.style.zIndex='9999'; loader.style.display='flex'; loader.style.alignItems='center'; loader.style.justifyContent='center'; loader.style.background='radial-gradient(circle at 20% 20%, rgba(255,0,150,.15), rgba(0,0,0,.8))'; loader.innerHTML=`<div class="text-center"><div class='w-20 h-20 relative'><div class='spinner-ring' style='position:absolute; inset:0; border:4px solid transparent; border-top-color:white; border-radius:50%; animation: spin 1s linear infinite;'></div><div class='spinner-ring-inner' style='position:absolute; inset:8px; border:4px solid transparent; border-right-color:var(--accent); border-radius:50%; animation: spin 2s linear infinite reverse;'></div></div><p style='color:white; font-family: sans-serif; letter-spacing:.1em;'>Loading</p></div>`; document.body.appendChild(loader); const s=document.createElement('style'); s.textContent=`@keyframes spin{ to{ transform: rotate(360deg); } }`; document.head.appendChild(s); window.addEventListener('load', ()=>{ loader.style.transition='opacity .5s ease'; loader.style.opacity='0'; setTimeout(()=> loader.remove(), 500); }); }
+    function initAllModernFeatures(){ initGlassmorphism(); initParticles(); initCustomCursor(); initMagneticElements(); initRippleEffect(); initCardTilt(); animateWords(); animateTypewriter(); animateGradient(); animateSplitHover(); initScrollAnimations(); initDarkMode(); initLoadingScreen(); }
+    if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', initAllModernFeatures); } else { initAllModernFeatures(); }
+  </script>
+</body>
+</html>
